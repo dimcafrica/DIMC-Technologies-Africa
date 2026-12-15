@@ -8,6 +8,14 @@
   }, { rootMargin: '-40px 0px' });
   document.querySelectorAll('.rv').forEach(function (el) { obs.observe(el); });
 
+  // Header inverts to light mode once the page is scrolled
+  var hdr = document.querySelector('header');
+  if (hdr) {
+    var onScroll = function () { hdr.classList.toggle('scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   // Mobile navigation
   var burger = document.querySelector('.burger');
   var mnav = document.querySelector('.mnav');

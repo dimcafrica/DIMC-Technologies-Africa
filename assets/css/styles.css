@@ -35,6 +35,16 @@ nav.desk a:hover,nav.desk a.on{color:var(--ochre)}
 .mnav a{display:block;padding:15px 24px;color:var(--sand);font-size:15px;border-bottom:1px solid rgba(255,255,255,.06)}
 .mnav a:hover{color:var(--ochre)}
 .mnav .m-cta{color:var(--ochre);font-weight:600}
+
+/* scrolled header — inverts to light mode */
+header{transition:background .3s ease,border-color .3s ease}
+header.scrolled{background:rgba(247,241,232,.97);border-bottom:1px solid var(--line)}
+header.scrolled nav.desk a{color:var(--espresso)}
+header.scrolled nav.desk a:hover,header.scrolled nav.desk a.on{color:var(--ochre)}
+header.scrolled .burger svg{stroke:var(--espresso)}
+.brand img.img-light{display:none}
+header.scrolled .brand img.img-dark{display:none}
+header.scrolled .brand img.img-light{display:block}
 @media(max-width:960px){
   nav.desk{display:none}
   header .cta{display:none}
