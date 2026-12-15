@@ -17,7 +17,7 @@ when opened directly from disk and when served over HTTP (GitHub Pages).
 |---|---|
 | `index.html` | Home — hero, trust strip, business problems, services, process, industries, proof, final CTA |
 | `services.html` | Services overview — two service cards, how they connect, next step |
-| `ai-operations.html` | Service detail — AI Operations & Workflow Implementation |
+| `ai-operations.html` | Service detail — AI OS Implementation |
 | `ai-training.html` | Service detail — AI Training for Organisations |
 | `how-we-work.html` | Engagement stages, client responsibilities, governance & oversight |
 | `industries.html` | Financial services, logistics, FMCG, manufacturing, oil & gas |
