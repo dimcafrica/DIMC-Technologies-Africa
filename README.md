@@ -6,7 +6,7 @@ Built from the brand identity package and the **Website Architecture & Reference
 
 ## Stack
 
-Plain HTML + CSS + vanilla JavaScript. No build step, no dependencies. Every page works
+Plain HTML + CSS + vanilla JavaScript. No build step, no dependencies. Light/dark theme toggle (system-aware, remembered per visitor). Every page works
 when opened directly from disk and when served over HTTP (GitHub Pages).
 
 ## Pages

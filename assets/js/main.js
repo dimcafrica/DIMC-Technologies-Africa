@@ -1,5 +1,26 @@
 // DIMC Technologies Africa — shared behaviour
 (function () {
+  // Light/dark theme toggle (initial theme is set by an inline script in <head>)
+  var tbtn = document.getElementById('theme-toggle');
+  if (tbtn) {
+    tbtn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('dimc-theme', next); } catch (e) {}
+    });
+  }
+  // Follow system theme changes until the visitor makes an explicit choice
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var sysChange = function (e) {
+      var chosen = null;
+      try { chosen = localStorage.getItem('dimc-theme'); } catch (err) {}
+      if (!chosen) document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+    };
+    if (mq.addEventListener) mq.addEventListener('change', sysChange);
+    else if (mq.addListener) mq.addListener(sysChange);
+  }
+
   // Reveal on scroll
   var obs = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
