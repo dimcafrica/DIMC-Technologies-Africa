@@ -94,12 +94,18 @@ html[data-theme="dark"] header.scrolled .brand img.img-dark{display:block}
 
 /* hero (home) */
 .hero{position:relative;overflow:hidden;background:var(--espresso)}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(36,21,17,.88) 0%,rgba(36,21,17,.72) 55%,rgba(36,21,17,.55) 100%)}
-html[data-theme="dark"] .hero-shade{background:linear-gradient(100deg,rgba(20,11,8,.92) 0%,rgba(20,11,8,.8) 55%,rgba(20,11,8,.62) 100%)}
-/* flowing contour lines, Notion-banner style — homepage + interior heroes */
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;pointer-events:none}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(260deg,rgba(36,21,17,.9) 0%,rgba(36,21,17,.76) 50%,rgba(36,21,17,.5) 100%)}
+html[data-theme="dark"] .hero-shade{background:linear-gradient(260deg,rgba(20,11,8,.93) 0%,rgba(20,11,8,.82) 50%,rgba(20,11,8,.58) 100%)}
+.hero-copy{max-width:680px;margin-left:auto}
+/* flowing contour lines, Notion-banner style — interior page heroes */
 .hero-lines{position:absolute;right:-30px;top:0;height:100%;width:auto;pointer-events:none}
-.hero-lines path{stroke:rgba(229,216,198,.4);stroke-width:1.5}
+.hero-lines path{stroke:rgba(229,216,198,.45);stroke-width:3}
+@media(max-width:760px){
+  .hero-bg{object-position:center 35%}
+  .hero-copy{max-width:100%;margin-left:0}
+  .hero-lines{opacity:.5}
+}
 .hero-in{position:relative;padding:110px 24px;max-width:1200px;margin:0 auto}
 .kicker{color:var(--ochre);font-size:13px;font-weight:700;letter-spacing:.25em;margin-bottom:22px}
 h1{color:#fff;font-size:clamp(38px,5.5vw,64px);line-height:1.08;font-weight:700;max-width:760px}

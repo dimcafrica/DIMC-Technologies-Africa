@@ -11,6 +11,11 @@
     });
   }
 
+  // Respect reduced-motion: pause the hero background video
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video.hero-bg').forEach(function (v) { v.pause(); });
+  }
+
   // Reveal on scroll
   var obs = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
