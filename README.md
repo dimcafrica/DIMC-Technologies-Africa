@@ -2,6 +2,8 @@
 
 Static website for DIMC Technologies Africa: *Make AI work for the business you already run.*
 
+Live site: https://dimcafrica.github.io/dimctechnologiesafrica/
+
 Built from the brand identity package and the **Website Architecture & Reference Guide** (30 Oct 2026).
 
 ## Stack
