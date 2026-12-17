@@ -83,4 +83,43 @@
       if (done) done.style.display = 'block';
     });
   }
+  // Logo marquees — pixel-exact continuous loop.
+  // A CSS keyframe percentage can land on a fractional pixel (logo widths don't
+  // divide evenly), which shows as a small jump every time the loop wraps.
+  // Driving the offset in JS and rounding the loop distance to a whole pixel
+  // makes the wrap invisible. One shared px/s speed keeps every marquee
+  // (Our Partners, Trusted by) moving at exactly the same rate.
+  var tracks = document.querySelectorAll('.marquee-track');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (tracks.length && !reduceMotion) {
+    var SPEED = 160; // px per second — same for all marquees
+    tracks.forEach(function (track) {
+      var marquee = track.closest('.marquee');
+      var half = 0, x = 0, paused = false, last = null;
+      var measure = function () {
+        var group = track.querySelector('.marquee-group');
+        if (group) half = Math.round(group.getBoundingClientRect().width);
+      };
+      track.style.animation = 'none'; // take over from the CSS fallback
+      measure();
+      window.addEventListener('load', measure);
+      if ('ResizeObserver' in window) new ResizeObserver(measure).observe(track);
+      else window.addEventListener('resize', measure);
+      if (marquee) {
+        marquee.addEventListener('mouseenter', function () { paused = true; });
+        marquee.addEventListener('mouseleave', function () { paused = false; });
+      }
+      var step = function (ts) {
+        if (last === null) last = ts;
+        var dt = Math.min(ts - last, 100); // clamp jumps after tab switches
+        last = ts;
+        if (!paused && half > 0) {
+          x = (x + (dt * SPEED) / 1000) % half;
+          track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
 })();
