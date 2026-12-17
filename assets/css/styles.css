@@ -150,6 +150,7 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:700;line-height:1.15}
 .mlogo{display:inline-flex;align-items:center;flex:none}
 .mlogo.big img{height:64px}
 .mlogo.bigger img{height:80px}
+.mlogo.xl img{height:104px}
 .marquee-group img{height:38px;width:auto;opacity:.72;transition:opacity .2s,transform .2s;user-select:none;-webkit-user-drag:none}
 .mlogo .lg-dark{display:none}
 html[data-theme="dark"] .mlogo .lg-light{display:none}
