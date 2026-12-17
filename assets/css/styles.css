@@ -141,15 +141,19 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:700;line-height:1.15}
 .bg-cream{background:var(--bg)}
 .bg-sand{background:var(--bg-alt)}
 
-/* partners marquee */
+/* partners + trusted-by marquee */
 .partners{padding:56px 0 68px;background:var(--bg)}
 .partners-label{text-align:center;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);margin-bottom:36px}
 .marquee{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite}
+.marquee-track{display:flex;width:max-content;animation:marquee 18s linear infinite;will-change:transform}
 .marquee-group{display:flex;align-items:center;gap:72px;padding-right:72px}
-.marquee-group img{height:38px;width:auto;opacity:.72;transition:opacity .2s,transform .2s}
+.mlogo{display:inline-flex;align-items:center;flex:none}
+.marquee-group img{height:38px;width:auto;opacity:.72;transition:opacity .2s,transform .2s;user-select:none;-webkit-user-drag:none}
+.mlogo .lg-dark{display:none}
+html[data-theme="dark"] .mlogo .lg-light{display:none}
+html[data-theme="dark"] .mlogo .lg-dark{display:block}
 .marquee-group img:hover{opacity:1;transform:scale(1.05)}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .marquee:hover .marquee-track{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){
   .marquee-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;row-gap:28px}
