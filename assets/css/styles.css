@@ -148,6 +148,7 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:700;line-height:1.15}
 .marquee-track{display:flex;width:max-content;animation:marquee 18s linear infinite;will-change:transform}
 .marquee-group{display:flex;align-items:center;gap:72px;padding-right:72px}
 .mlogo{display:inline-flex;align-items:center;flex:none}
+.mlogo.small img{height:32px}
 .mlogo.big img{height:64px}
 .mlogo.bigger img{height:80px}
 .mlogo.xl img{height:104px}
