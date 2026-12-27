@@ -10,8 +10,8 @@
 <link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" href="assets/img/favicon/Favicon%2032%20x%2032px%20Transparent%20Darkmode%20Browser%20Tab.png">
 <link rel="apple-touch-icon" media="(prefers-color-scheme: light)" href="assets/img/favicon/Favicon%20180%20x%20180px%20Transparent%20For%20Lightmode%20Browser%20Tab.png">
 <link rel="apple-touch-icon" media="(prefers-color-scheme: dark)" href="assets/img/favicon/Favicon%20180%20x%20180px%20Transparent%20For%20Darkmode%20Browser%20Tab.png">
-<link rel="stylesheet" href="assets/css/styles.css">
-<script src="assets/js/main.js" defer></script>
+<link rel="stylesheet" href="assets/css/styles.css?v=3">
+<script src="assets/js/main.js?v=3" defer></script>
 </head>
 <body>
 <header>
@@ -22,7 +22,7 @@
     </a>
     <nav class="desk">
       <div class="nav-drop">
-      <a href="services.html" class="on">Services <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a href="services.html" class="on">Services <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
       <div class="nav-dropdown">
         <a href="consulting.html">Consulting</a>
         <a href="ai-operations.html">Implementation</a>
@@ -62,30 +62,43 @@
     <p class="kicker">IMPLEMENTATION</p>
     <h1>WhatsApp Customer Engagement System</h1>
     <p class="hero-sub">Serve every customer like a big brand.</p>
-    <p class="price-lg">₦2m–₦6m</p><p class="price-note">Timeline: 4–8 weeks</p>
+    <div class="hero-facts">
+      <span class="fact-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3v18M6 8h9M6 13h9M15 3c-2 3-2 6 0 9M18 21l-6-9"/></svg>₦2m–₦6m</span>
+      <span class="fact-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>4–8 weeks</span>
+    </div>
   </div>
 </div>
 
 <section class="bg-cream">
   <div class="wrap">
-    <div class="prose rv">
-      <p>Deliver big-brand customer service on WhatsApp, with instant updates, receipts and enquiry handling.</p>
-      <p><strong>Who it is for:</strong> Retail, service and other customer-facing businesses.</p>
-    </div>
-    <div class="final-ctas rv d1" style="margin-top:24px">
-      <a class="btn btn-solid" href="contact.html?service=whatsapp-customer">Book a Consultation</a>
+    <div class="two-col">
+      <div class="prose rv">
+        <h2>Big-brand service on the channel your customers already use.</h2>
+        <p>Slow replies and lost enquiries cost you customers. We set up WhatsApp for your business: instant notifications, digital receipts, enquiry workflows and smooth handover to your staff when a case needs a human. You approve every message and flow before launch. Your customers get consistent, timely communication — and your team stops chasing follow-ups by hand.</p>
+      </div>
+      <div class="card rv d1" style="padding:32px">
+        <h3>At a glance</h3>
+        <ul class="feat-list" style="margin-top:20px">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="1.8"><path d="M6 3v18M6 8h9M6 13h9M15 3c-2 3-2 6 0 9M18 21l-6-9"/></svg><span><strong style="color:var(--text)">Investment:</strong><br>₦2m–₦6m</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span><strong style="color:var(--text)">Timeline:</strong><br>4–8 weeks</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span><strong style="color:var(--text)">Who it is for:</strong><br>Retail, service and other customer-facing businesses.</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="bg-sand">
   <div class="wrap">
-    <div class="section-head"><h2 class="rv">Problems solved</h2></div>
-    <ul class="feat-list rv" style="max-width:720px">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Slow replies</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>lost enquiries</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>manual receipts and follow-up</li>
-    </ul>
+    <div class="section-head">
+      <h2 class="rv">The problems we solve</h2>
+      <p class="sub rv d1">This engagement is built around the challenges your business is already facing.</p>
+    </div>
+    <div class="prob-grid">
+      <div class="card rv"><div class="num">01</div><h3>Slow replies</h3></div>
+      <div class="card rv d1"><div class="num">02</div><h3>lost enquiries</h3></div>
+      <div class="card rv d2"><div class="num">03</div><h3>manual receipts and follow-up</h3></div>
+    </div>
   </div>
 </section>
 
@@ -94,7 +107,8 @@
     <div class="two-col">
       <div>
         <h2 class="rv">What is included</h2>
-        <ul class="feat-list rv d1" style="margin-top:16px">
+        <p class="sub rv d1">Everything we do to deliver this service.</p>
+        <ul class="feat-list rv d1">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Channel setup</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>message and enquiry flows</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>receipt connection</li>
@@ -103,8 +117,9 @@
         </ul>
       </div>
       <div>
-        <h2 class="rv d1">Deliverables</h2>
-        <ul class="feat-list rv d2" style="margin-top:16px">
+        <h2 class="rv d1">What you receive</h2>
+        <p class="sub rv d1">The deliverables at the end of the engagement.</p>
+        <ul class="feat-list rv d2">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Customer notifications</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>digital receipts</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>enquiry workflows</li>
@@ -120,13 +135,15 @@
 <section class="bg-sand">
   <div class="wrap">
     <div class="two-col">
-      <div>
-        <h2 class="rv">Expected outcomes</h2>
-        <p class="rv d1" style="margin-top:12px;color:var(--ink)">More consistent and timely customer communication.</p>
+      <div class="card rv" style="padding:32px">
+        <h3 style="color:var(--ochre)">Expected outcomes</h3>
+        <p style="margin-top:12px;font-size:16px;line-height:1.7">More consistent and timely customer communication.</p>
       </div>
       <div>
-        <h2 class="rv d1">What we need from you</h2>
-        <ul class="feat-list rv d2" style="margin-top:16px">
+        <h2 class="rv d1">What to expect</h2>
+        <p class="rv d2" style="margin-top:16px;color:var(--ink);line-height:1.7">You approve messages and flows before launch; staff handle cases passed to them.</p>
+        <h3 class="rv d2" style="margin-top:32px;font-size:20px">What we need from you</h3>
+        <ul class="feat-list rv d2">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Business number and verification documents</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>FAQs</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>message wording</li>
@@ -140,31 +157,27 @@
 
 <section class="bg-cream">
   <div class="wrap">
-    <div class="section-head"><h2 class="rv">What to expect</h2></div>
-    <p class="rv d1" style="max-width:720px;color:var(--ink)">You approve messages and flows before launch; staff handle cases passed to them.</p>
+    <div class="section-head center">
+      <h2 class="rv">How the engagement works</h2>
+      <p class="sub rv d1">A clear, six-step path from first conversation to handover.</p>
+    </div>
+    <div class="proc-grid-3">
+      <div class="step rv"><div class="step-n">1</div><h3>Consultation</h3><p>We discuss your business, goals and challenges.</p></div>
+      <div class="step rv d1"><div class="step-n">2</div><h3>Discovery and scoping</h3><p>We confirm requirements, access needed and success measures.</p></div>
+      <div class="step rv d2"><div class="step-n">3</div><h3>Proposal</h3><p>You receive scope, price, timeline, responsibilities and payment milestones.</p></div>
+      <div class="step rv"><div class="step-n">4</div><h3>Kick-off</h3><p>Both sides name a lead and agree a schedule.</p></div>
+      <div class="step rv d1"><div class="step-n">5</div><h3>Delivery</h3><p>Work proceeds in stages with regular updates and your review.</p></div>
+      <div class="step rv d2"><div class="step-n">6</div><h3>Handover</h3><p>Final deliverables, walkthrough and agreed next steps or support.</p></div>
+    </div>
   </div>
 </section>
 
 <section class="bg-sand">
   <div class="wrap">
-    <div class="section-head"><h2 class="rv">How the engagement works</h2></div>
-    <div class="proc-grid">
-      <div class="step rv"><div class="step-n">1</div><h3>Consultation</h3><p>we discuss your business, goals and challenges.</p></div>
-      <div class="step rv d1"><div class="step-n">2</div><h3>Discovery and scoping</h3><p>we confirm requirements, access needed and success measures.</p></div>
-      <div class="step rv d2"><div class="step-n">3</div><h3>Proposal</h3><p>you receive scope, price, timeline, responsibilities and payment milestones.</p></div>
-      <div class="step rv d3"><div class="step-n">4</div><h3>Kick-off</h3><p>both sides name a lead and agree a schedule.</p></div>
-      <div class="step rv d4"><div class="step-n">5</div><h3>Delivery</h3><p>work proceeds in stages with regular updates and your review.</p></div>
-      <div class="step rv d5"><div class="step-n">6</div><h3>Handover</h3><p>final deliverables, walkthrough and agreed next steps or support.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="bg-cream">
-  <div class="wrap">
     <div class="two-col">
       <div>
         <h2 class="rv">What every client can expect</h2>
-        <ul class="feat-list rv d1" style="margin-top:16px">
+        <ul class="feat-list rv d1">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>A named DIMC contact and agreed progress updates.</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Written scope and acceptance criteria before work starts.</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Changes to scope priced and approved before they are carried out.</li>
@@ -173,7 +186,7 @@
       </div>
       <div>
         <h2 class="rv d1">What we ask of every client</h2>
-        <ul class="feat-list rv d2" style="margin-top:16px">
+        <ul class="feat-list rv d2">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>A decision-maker as project sponsor and a day-to-day contact.</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Timely access to people, information and systems.</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#CB9244" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Feedback and approvals within agreed periods.</li>
@@ -183,14 +196,12 @@
   </div>
 </section>
 
-<section class="bg-sand">
+<section class="final">
   <div class="wrap">
-    <div class="prose rv">
-      <h2>Standard terms</h2>
-      <p>Final pricing depends on business size, scope, operational complexity, number of users, locations, integrations and delivery requirements. Contact DIMC for a tailored proposal. Third-party subscriptions, API usage, WhatsApp messaging and other external platform costs may be charged separately. Timelines are indicative and start once required access and information are received.</p>
-    </div>
-    <div class="final-ctas rv d1" style="margin-top:24px">
-      <a class="btn btn-solid" href="contact.html?service=whatsapp-customer">Book a Consultation</a>
+    <h2 class="rv">Standard terms</h2>
+    <p class="sub rv d1">Final pricing depends on business size, scope, operational complexity, number of users, locations, integrations and delivery requirements. Contact DIMC for a tailored proposal. Third-party subscriptions, API usage, WhatsApp messaging and other external platform costs may be charged separately. Timelines are indicative and start once required access and information are received.</p>
+    <div class="final-ctas rv d2">
+      <a class="btn btn-solid" href="contact.html?service=whatsapp-customer">Book a Consultation <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-line" href="ai-operations.html">Back to Implementation</a>
     </div>
   </div>

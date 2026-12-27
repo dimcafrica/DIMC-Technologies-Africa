@@ -222,6 +222,16 @@ html[data-theme="dark"] .svc-icon svg{stroke:var(--sand)}
 .price-note{font-size:13px;color:var(--ink);margin-top:4px}
 .price-disclaimer{font-size:14px;color:var(--ink);line-height:1.6;margin-top:32px}
 
+/* hero facts (price + timeline chips) */
+.hero-facts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.fact-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(203,146,68,.14);border:1px solid rgba(203,146,68,.4);color:var(--ochre);font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px}
+.fact-chip svg{width:15px;height:15px;flex-shrink:0}
+
+/* 3-column process grid (6 steps = 2 rows of 3) */
+.proc-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+@media(max-width:960px){.proc-grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.proc-grid-3{grid-template-columns:1fr}}
+
 /* tier table (AI Business OS) */
 .tier-table{width:100%;border-collapse:collapse;margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .tier-table th{background:var(--espresso);color:var(--sand);font-size:13px;font-weight:600;padding:16px 20px;text-align:left}
