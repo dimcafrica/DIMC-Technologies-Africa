@@ -63,6 +63,39 @@
   // Contact form — opens the visitor's email client with the enquiry pre-filled
   var form = document.getElementById('enquiry-form');
   if (form) {
+    // Pre-fill interest from ?service= URL parameter
+    var SERVICE_MAP = {
+      'ai-readiness': 'AI Readiness & Opportunity Assessment',
+      'ai-strategy': 'AI Strategy & Transformation Roadmap',
+      'process-audit': 'Business Process & Operations Audit',
+      'ai-governance': 'AI Governance, Risk & Policy Advisory',
+      'fractional-advisory': 'Fractional AI & Digital Transformation Advisory',
+      'financial-reconciliation': 'Financial Reconciliation & Control System',
+      'whatsapp-employee': 'WhatsApp Employee Communications & Self-Service System',
+      'whatsapp-customer': 'WhatsApp Customer Engagement System',
+      'sales-intelligence': 'Business Performance & Sales Intelligence System',
+      'workflow-automation': 'Workflow Automation & Business Process Management System',
+      'ai-business-agents': 'AI Business Agents',
+      'ai-business-os': 'AI Business Operating System',
+      'training-executives': 'AI for Business Leaders & Executives',
+      'training-workplace': 'AI Productivity & Workplace Skills',
+      'training-enterprise': 'Enterprise AI Capability & Systems Adoption Programme'
+    };
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var svc = params.get('service');
+      if (svc && SERVICE_MAP[svc]) {
+        var interestSel = form.querySelector('[name=interest]');
+        if (interestSel) {
+          for (var i = 0; i < interestSel.options.length; i++) {
+            if (interestSel.options[i].text === SERVICE_MAP[svc]) {
+              interestSel.selectedIndex = i;
+              break;
+            }
+          }
+        }
+      }
+    } catch (e) {}
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var name = form.querySelector('[name=name]').value.trim();
