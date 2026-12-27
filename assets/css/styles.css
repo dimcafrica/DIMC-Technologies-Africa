@@ -232,6 +232,69 @@ html[data-theme="dark"] .svc-icon svg{stroke:var(--sand)}
 @media(max-width:960px){.proc-grid-3{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.proc-grid-3{grid-template-columns:1fr}}
 
+/* ===== visual components (wonderful-style) ===== */
+/* dashboard mockup — product screenshot feel, pure CSS */
+.mockup{margin-top:48px;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.35)}
+.mockup-bar{display:flex;align-items:center;gap:7px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+.mockup-dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.mockup-dot:first-child{background:#e0654a}.mockup-dot:nth-child(2){background:var(--ochre)}.mockup-dot:nth-child(3){background:#5a9e6f}
+.mockup-url{margin-left:12px;font-size:11px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 14px}
+.mockup-body{display:grid;grid-template-columns:150px 1fr;min-height:260px}
+.mockup-side{background:var(--bg-alt);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px}
+.mockup-side-item{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:500;color:var(--ink);padding:8px 10px;border-radius:9px}
+.mockup-side-item svg{width:14px;height:14px;flex-shrink:0}
+.mockup-side-item.on{background:var(--surface);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.mockup-side-item.on svg{color:var(--ochre)}
+.mockup-main{padding:22px}
+.mockup-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mockup-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.mockup-stat label{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.mockup-stat b{display:block;font-size:20px;margin-top:6px;color:var(--text)}
+.mockup-stat i{display:block;font-style:normal;font-size:11px;color:var(--ochre);font-weight:600;margin-top:4px}
+.mockup-panel{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.mockup-panel h5{font-size:12px;font-weight:600;color:var(--text);margin-bottom:12px}
+.mockup-chart{display:flex;align-items:flex-end;gap:8px;height:90px}
+.mockup-chart span{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--ochre),rgba(203,146,68,.35))}
+.mockup-rows{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.mockup-row{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink)}
+.mockup-row .ic{width:26px;height:26px;border-radius:8px;background:var(--icon-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mockup-row .ic svg{width:13px;height:13px;color:var(--ochre)}
+.mockup-row .ln{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.mockup-row .st{font-size:10px;font-weight:700;color:var(--ochre);background:rgba(203,146,68,.12);padding:3px 10px;border-radius:999px}
+@media(max-width:640px){.mockup-body{grid-template-columns:1fr}.mockup-side{display:none}.mockup-stats{grid-template-columns:1fr 1fr}}
+
+/* icon box — consistent icon container */
+.icon-box{width:52px;height:52px;border-radius:15px;background:var(--icon-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon-box svg{width:25px;height:25px;stroke:var(--ochre);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html[data-theme="dark"] .icon-box svg{stroke:var(--ochre)}
+
+/* icon item card — for included/deliverables/problem items */
+.icon-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+@media(max-width:640px){.icon-grid{grid-template-columns:1fr}}
+.icon-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;transition:box-shadow .25s,transform .25s}
+.icon-item:hover{box-shadow:0 10px 28px rgba(47,29,25,.10);transform:translateY(-2px)}
+.icon-item .icon-box{width:42px;height:42px;border-radius:12px}
+.icon-item .icon-box svg{width:20px;height:20px}
+.icon-item h4{font-size:15px;font-weight:600;color:var(--text);line-height:1.4}
+.icon-item p{font-size:13px;color:var(--ink);line-height:1.55;margin-top:5px}
+
+/* visual card — product/service card with gradient visual header */
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s}
+.vcard:hover{box-shadow:0 18px 44px rgba(47,29,25,.14);transform:translateY(-3px)}
+.vcard-visual{position:relative;height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vcard-visual::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.22),transparent 60%)}
+.vcard-visual .icon-box{width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);position:relative}
+.vcard-visual .icon-box svg{width:32px;height:32px;stroke:#fff}
+.vcard-visual.v-consulting{background:linear-gradient(135deg,#2F1D19,#5C463F)}
+.vcard-visual.v-implementation{background:linear-gradient(135deg,#4a2c14,#CB9244)}
+.vcard-visual.v-training{background:linear-gradient(135deg,#3a2a1a,#8a6a3f)}
+.vcard-visual .deco{position:absolute;border:1.5px solid rgba(255,255,255,.25);border-radius:50%}
+.vcard-body{padding:26px;display:flex;flex-direction:column;flex:1}
+.vcard-body h3{font-size:20px;font-weight:700}
+.vcard-body>p{font-size:14px;color:var(--ink);line-height:1.6;margin-top:10px}
+.vcard-body .price{margin-top:14px}
+.vcard-body .svc-link{margin-top:auto;padding-top:20px}
+
 /* tier table (AI Business OS) */
 .tier-table{width:100%;border-collapse:collapse;margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .tier-table th{background:var(--espresso);color:var(--sand);font-size:13px;font-weight:600;padding:16px 20px;text-align:left}
