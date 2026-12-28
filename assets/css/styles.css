@@ -525,6 +525,7 @@ html[data-theme="dark"] .form-note{color:rgba(229,216,198,.6)}
 
 /* misc */
 .section-head{max-width:680px}
+.section-head.center{max-width:680px;margin-left:auto;margin-right:auto}
 .center{text-align:center}
 .center .sub{margin-left:auto;margin-right:auto}
 .link-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;transition:box-shadow .25s,transform .2s}
