@@ -60,6 +60,29 @@
     });
   });
 
+  // Lazy-load industry videos: load and play when near viewport, pause when out of view.
+  // Posters keep cards visually complete until the clip loads.
+  var reduceMotionVideos = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var industryVideos = document.querySelectorAll('video.industry-video[data-src]');
+  if (!reduceMotionVideos && industryVideos.length && 'IntersectionObserver' in window) {
+    var videoObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var v = entry.target;
+        if (entry.isIntersecting) {
+          if (!v.src && v.dataset.src) {
+            v.src = v.dataset.src;
+            v.load();
+          }
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { rootMargin: '200px' });
+    industryVideos.forEach(function (v) { videoObserver.observe(v); });
+  }
+
   // Contact form — opens the visitor's email client with the enquiry pre-filled
   var form = document.getElementById('enquiry-form');
   if (form) {
