@@ -12,9 +12,23 @@
   }
 
   // Respect reduced-motion: pause autoplay videos
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
     document.querySelectorAll('video.hero-bg, video.industry-video').forEach(function (v) { v.pause(); });
   }
+
+  // Safari playback fallback: ensure muted property and play() on canplay,
+  // since Safari blocks programmatic play() without a user gesture.
+  document.querySelectorAll('video.hero-bg').forEach(function (v) {
+    v.muted = true;
+    var attemptHeroPlay = function () {
+      if (reduceMotion) return;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { /* autoplay attribute covers Safari */ });
+    };
+    if (v.readyState >= 2) attemptHeroPlay();
+    else v.addEventListener('canplay', attemptHeroPlay, { once: true });
+  });
 
   // Reveal on scroll
   var obs = new IntersectionObserver(function (entries) {
@@ -64,9 +78,8 @@
   // Posters keep cards visually complete until the clip loads.
   // Safari requires the muted property (not just attribute) and reliable play()
   // timing, so we wait for canplay and also rely on the autoplay attribute.
-  var reduceMotionVideos = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var industryVideos = document.querySelectorAll('video.industry-video[data-src]');
-  if (!reduceMotionVideos && industryVideos.length && 'IntersectionObserver' in window) {
+  if (!reduceMotion && industryVideos.length && 'IntersectionObserver' in window) {
     var attemptPlay = function (v) {
       v.muted = true;
       var p = v.play();
@@ -154,7 +167,6 @@
   // makes the wrap invisible. One shared px/s speed keeps every marquee
   // (Our Partners, Trusted by) moving at exactly the same rate.
   var tracks = document.querySelectorAll('.marquee-track');
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (tracks.length && !reduceMotion) {
     var SPEED = 160; // px per second — same for all marquees
     tracks.forEach(function (track) {
