@@ -62,19 +62,27 @@
 
   // Lazy-load industry videos: load and play when near viewport, pause when out of view.
   // Posters keep cards visually complete until the clip loads.
+  // Safari requires the muted property (not just attribute) and reliable play()
+  // timing, so we wait for canplay and also rely on the autoplay attribute.
   var reduceMotionVideos = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var industryVideos = document.querySelectorAll('video.industry-video[data-src]');
   if (!reduceMotionVideos && industryVideos.length && 'IntersectionObserver' in window) {
+    var attemptPlay = function (v) {
+      v.muted = true;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { /* autoplay attribute covers Safari */ });
+    };
     var videoObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var v = entry.target;
         if (entry.isIntersecting) {
           if (!v.src && v.dataset.src) {
             v.src = v.dataset.src;
+            v.muted = true;
             v.load();
           }
-          var p = v.play();
-          if (p && p.catch) p.catch(function () {});
+          if (v.readyState >= 2) attemptPlay(v);
+          else v.addEventListener('canplay', function () { attemptPlay(v); }, { once: true });
         } else {
           v.pause();
         }
