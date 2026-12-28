@@ -11,9 +11,9 @@
     });
   }
 
-  // Respect reduced-motion: pause the hero background video
+  // Respect reduced-motion: pause autoplay videos
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('video.hero-bg').forEach(function (v) { v.pause(); });
+    document.querySelectorAll('video.hero-bg, video.industry-video').forEach(function (v) { v.pause(); });
   }
 
   // Reveal on scroll
